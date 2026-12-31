@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061d28"><meta name="robots" content="noindex,nofollow">
+<title>Dear Aaru · Rohan</title>
+<style>
+*{box-sizing:border-box}
+:root{--ivory:#fff2dd;--peach:#ffb790;--ink:#311d18;--ser:Georgia,'Times New Roman',serif;--gutter:10.8vw;--vh:100vh;--vh:100svh;color-scheme:dark}
+body{margin:0;background:#061d28;color:var(--ivory);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;padding:0;transition:color .25s,background-color .25s,transform .25s}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe8b9;outline-offset:5px}
+button:active{transform:scale(.965)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:11px}
+.defs{position:absolute;width:0;height:0}
+.icon,.scribble{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#world,canvas{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none}
+#world{background:#041824;animation:light 1.15s ease-out both}
+@keyframes light{from{opacity:.22}}
+#world>div{position:absolute;inset:0}
+#world #lake{inset:-2%;background:url(lake.webp) center 53% /cover no-repeat;transform-origin:72% 63%}
+#tint{background:radial-gradient(ellipse at 23% 13%,#eb976612,transparent 57%),linear-gradient(168deg,#02162191 0%,#0c233d42 43%,transparent 70%),linear-gradient(90deg,#061d29b8 0%,#081f2d77 36%,transparent 71%)}
+#night{background:linear-gradient(#010f1f 0%,#07172bcb 58%,#05192599);opacity:0}
+#backlights{background:radial-gradient(circle at 56% 73%,#ffc78577,transparent 5px),radial-gradient(circle at 51% 78%,#ffc88788,transparent 9px),radial-gradient(circle at 88% 67%,#ffcb7777,transparent 4px)}
+#aaru{position:absolute;left:10.8%;width:78.4%;height:min(31.5svh,21vw);bottom:51%;color:#ffdfb8;transform-origin:center bottom}
+#world #people{inset:auto;top:0;left:0;width:952px;height:481px;transform-origin:0 0}
+#people img{width:100%;height:100%;display:block;transition:filter 1.2s;filter:brightness(.96) saturate(.94)}
+.dark #people img{filter:brightness(.68) saturate(.7)}
+#typeShade{background:radial-gradient(ellipse 62% 54% at 16% 75%,#03131efa,transparent)}
+#shade{background:linear-gradient(transparent 53%,#00152100 63%,#03171dd4 100%)}
+#edges{background:radial-gradient(ellipse 76% 74% at 48% 44%,transparent 48%,#02141f44 78%,#02111be0 115%)}
+#near img{position:absolute;width:min(22vw,38vh);bottom:-14%;left:max(-10.8vw,-17vh);transform:rotate(-14deg);opacity:.86}
+#near img:nth-child(2){left:auto;right:max(-11vw,-18vh);bottom:-11%;transform:scaleX(-1) rotate(-7deg)}
+#near img:nth-child(3){left:auto;right:0;width:min(13vw,23vh);bottom:-9%;transform:rotate(12deg);opacity:.78}
+canvas{width:100%;height:100%;z-index:1}
+header{position:fixed;top:0;left:0;right:0;padding:max(env(safe-area-inset-top),4.5svh) 5vw 0;display:flex;align-items:center;gap:10px;z-index:6;pointer-events:none}
+header button{pointer-events:auto}
+#brand{margin-right:auto;font:italic 31px var(--ser);gap:7px;height:44px}
+#brand .icon{color:var(--peach);width:19px;transform:rotate(-9deg)}
+#sound,#menu,dialog,.glass{border:1px solid #fff4;background:#0b253674;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:40px}
+#sound,#menu{height:44px;padding:0 18px;font-size:14px;font-weight:500}
+#sound{width:44px;padding:0}
+#date,small{font:500 13px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em;color:var(--ivory)}
+#date{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+small{color:#ffd1ad;display:block}
+main,#chapter{position:relative;outline:none;z-index:2}
+#opening{height:calc(4.5 * var(--vh))}
+#pin{position:sticky;top:0;height:var(--vh);overflow:hidden}
+#front{position:absolute;left:var(--gutter);bottom:9.5%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,3.7svh,46px)}
+h1,h2,p{margin:0;font-weight:400}
+h1,h2,#closeup{font-family:var(--ser);line-height:1.01;letter-spacing:-.053em}
+#salutation h1{font-size:clamp(46px,min(6vw,9svh),120px);font-style:italic;margin-bottom:1.8svh}
+.scribble{width:.67em;height:.69em;vertical-align:top;margin:.055em 0 0 .16em;color:var(--peach);stroke-width:2.5;stroke-dasharray:245;animation:draw 2s .45s both}
+@keyframes draw{from{stroke-dashoffset:245}}
+p{font-size:clamp(17px,1.38vw,23px);line-height:1.55;text-wrap:pretty}
+.launch{display:flex;align-items:center;gap:28px}
+.cta{min-height:54px;border-radius:90px;padding:0 26px;color:var(--ink);background:var(--peach);font-size:16px;letter-spacing:-.012em;font-weight:600}
+.cta .icon{stroke-width:1.8}
+#guide{font-size:14px;gap:7px;min-height:44px}
+#guide svg{height:24px;stroke-width:1.35}
+#closeup{position:absolute;top:44%;left:var(--gutter);font-size:min(7.2vw,11svh);font-style:italic;opacity:0;pointer-events:none}
+#keepsakes{position:absolute;left:var(--gutter);width:min(34vw,490px);height:64%;bottom:22%;opacity:0;pointer-events:none}
+#post{position:relative;width:100%;height:100%;perspective:850px}
+.envelope,.note{position:absolute;border-radius:4px}
+.envelope{width:66%;left:17%;bottom:0;height:26%;background:linear-gradient(140deg,#aa5540,#cc7455);box-shadow:0 12px 35px #0002}
+#flap{position:absolute;inset:0;clip-path:polygon(0 100%,50% 7%,100% 100%);background:linear-gradient(#f09472,#a04c34);transform-origin:center bottom;bottom:100%;top:auto;height:58%}
+.face{background:none;pointer-events:none;filter:drop-shadow(0 -5px 5px #5a2c2840)}
+.face div,.face i{position:absolute;inset:0;clip-path:polygon(0 0,50% 61%,100% 0,100% 100%,0 100%);background:linear-gradient(80deg,#f5ab80,#ec956f 40%,#cd6949)}
+.face i{clip-path:polygon(0 100%,50% 36%,100% 100%);background:linear-gradient(#ce7553,#ef9b72)}
+.face em{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-9deg);width:18%;aspect-ratio:1;background:#983c29;border-radius:47% 51% 42% 54%;display:grid;place-items:center;box-shadow:0 2px 4px #5526177d,inset 2px 2px 3px #ffce9266;outline:1px solid #ffce9255;outline-offset:-5px;color:#ffcf9d}
+.face .icon{width:47%;height:47%}
+.note{height:17%;width:94%;left:3%;bottom:7%;background:linear-gradient(127deg,#fff0d5,#fbd5ad);color:var(--ink);box-shadow:0 5px 14px #04172444,inset 0 0 0 1px #fff6;justify-content:flex-start;padding:0 6%;gap:5%}
+.note span{font:600 14px Arial;letter-spacing:.055em;color:#8c4832;display:flex;align-items:center;gap:1vw}
+.note span:after{content:'';height:1px;background:#b87a51;width:clamp(20px,3vw,52px)}
+.note b{font:italic clamp(19px,1.88vw,30px) var(--ser);letter-spacing:-.04em}
+#chapter{display:flex;align-items:center;min-height:var(--vh);padding:125px var(--gutter);background:linear-gradient(180deg,transparent,#00152144 15%,#03141e22)}
+section{width:min(45vw,650px);animation:enter .7s cubic-bezier(.2,.75,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+section h2{font-size:clamp(48px,5.7vw,100px);margin:22px 0;letter-spacing:-.047em}
+section p{max-width:25em}
+#act{margin-top:30px}
+#steps{position:fixed;z-index:3;bottom:max(2svh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+#steps button{width:36px;height:44px}
+#steps i{width:7px;height:7px;border-radius:20px;background:#ffffff8c;transition:.3s}
+#steps .active i{width:28px;background:var(--peach)}
+dialog{padding:18px;color:inherit;background:#082636f5;width:min(90%,365px);border-radius:22px}
+dialog::backdrop{background:#001322aa}
+dialog button{display:flex;padding:14px 16px;width:100%;justify-content:flex-start;border-radius:10px;font-size:16px}
+dialog .active{background:#fbd5ad19;color:var(--peach)}
+dialog button:last-child{justify-content:center;margin-top:8px;color:var(--peach)}
+@media(hover:hover){
+ .cta:hover{background:#ffd0ac;transform:translateY(-2px)}
+ #sound:hover,#menu:hover,dialog button:hover{background-color:#ffffff20}
+ #guide:hover,#brand:hover{color:var(--peach)}
+ .note:hover{background:#fff3e2}
+ #steps button:hover i{background:white}
+}
+.glass{border-radius:24px;width:min(100%,385px);padding:13px 24px 16px;text-align:center;font-size:15px;background:#092433a6}
+.glass label{display:block;cursor:pointer}
+.track{position:relative;width:100%;height:54px;display:flex;align-items:center}
+.track:before,.track:after{content:'';position:absolute;left:0;width:100%;height:2px;top:50%;background:#ffe7d458}
+.track:after{width:var(--progress,0%);background:#ffb790}
+.track .icon{width:26px;height:26px;position:absolute;left:calc(16px + (100% - 32px)*var(--val,0));transform:translateX(-50%);z-index:1;color:var(--peach);fill:var(--peach)}
+input[type="range"]{appearance:none;-webkit-appearance:none;position:relative;z-index:2;margin:0;width:100%;height:50px;background:transparent;border-radius:12px}
+input[type="range"]::-webkit-slider-thumb{appearance:none;width:32px;height:42px;background:transparent}
+input[type="range"]::-moz-range-thumb{width:32px;height:42px;background:transparent;border:0}
+#pair{display:flex;align-items:center;justify-content:space-between;margin:auto;width:100%;color:var(--peach);font:italic 29px var(--ser);min-width:90px}
+#pair svg{stroke-dasharray:66;stroke-dashoffset:calc(66 * (1 - var(--val,0)))}
+#clock{font:400 .91em Georgia,serif;letter-spacing:-.055em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#auto{min-height:43px;margin-top:9px;font-size:16px;border-bottom:1px solid #ffe8cf88}
+.hold{isolation:isolate;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold:before{content:'';position:absolute;inset:0;transform-origin:left center;transform:scaleX(var(--held,0));background:#ffeac7;z-index:-1}
+.hint{margin-top:16px;display:block;font-size:14px;color:#ffebd2}
+#world.story #shade{background:linear-gradient(100deg,#011321ed,#031a2999 40%,transparent 65%),linear-gradient(transparent 70%,#01121be8)}
+#world.story #near{opacity:0!important}
+#world.celebrate #night{opacity:.6}
+.reading #chapter{padding:118px 5% 80px;background:#02172388}
+.reading header{position:absolute}
+article{max-width:760px;margin:auto;color:#472d2c;background:#fff4e3;border-radius:7px;padding:clamp(24px,6vw,85px);box-shadow:0 30px 90px #00132166;animation:unfold .85s both;transform-origin:50% 0}
+@keyframes unfold{from{transform:perspective(1000px) rotateX(-12deg) translateY(80px);opacity:0}}
+article p{font:clamp(19px,2vw,23px)/1.65 var(--ser);margin:1.2em auto}
+article h1{font:italic 52px var(--ser);margin:24px 0}
+article small{color:#854330}
+article .cta{background:#773f43;color:white;margin:0}
+#readingProgress{height:4px;position:fixed;inset:0 0 auto;background:var(--peach);transform-origin:left center;transform:scaleX(0)}
+#storyHint{font-size:14px}
+@media(max-aspect-ratio:1/1){
+ :root{--gutter:6vw}
+ header{padding: max(17px,env(safe-area-inset-top),2.6svh) 5vw 0}
+ #brand{font-size:27px}
+ #menu{padding:0 14px}
+ #date{font-size:12px;top:max(12svh,78px)}
+ #world #lake{background-position:86% 100%;transform-origin:50% 52%}
+ #typeShade{display:none}
+ #footing{background:linear-gradient(transparent 53%,#041722eb 61%,#041722 68%)}
+ #tint{background:linear-gradient(180deg,#0216258a,#061c2c66 32%,transparent 56%,#011721ee 78%)}
+ #shade{background:linear-gradient(transparent 48%,#03131d55 58%,#06161fde 70%,#041723dd 90%)}
+ #aaru{width:88%;left:6%;top:18.5%;bottom:auto;height:min(27vw,16.5svh)}
+ #near img{width:min(45vw,25svh);left:max(-24vw,-13svh);bottom:28%;transform:rotate(24deg);opacity:.72}
+ #near img:nth-child(2){right:max(-24vw,-13svh);bottom:30%;transform:scaleX(-1) rotate(24deg)}
+ #near img:nth-child(3){display:none}
+ #front{width:100%;text-align:center;bottom:4%;left:0;align-items:center;gap:2.4svh}
+ #salutation h1{font-size:min(13vw,7svh);margin-bottom:1.2svh}
+ .launch{flex-direction:column;gap:.6svh}
+ #guide{min-height:36px}
+ #guide .icon{height:20px}
+ #closeup{left:3%;right:3%;top:68%;text-align:center;font-size:min(8vw,4.6svh)}
+ #closeup br{display:none}
+ #keepsakes{width:min(94%,460px);left:50%;height:53%;top:18%;transform:translateX(-50%)}
+ .note span{gap:14px}
+ .note b{font-size:clamp(19px,5.5vw,26px)}
+ #chapter{justify-content:center;align-items:flex-start;text-align:center;padding:16svh var(--gutter) 94px}
+ #world.story #shade{background:linear-gradient(#0215238c,#042032a8 45%,transparent 70%,#031326bd)}
+ section{width:min(100%,560px)}
+ p{margin:auto;font-size:clamp(17px,2.5vw,21px)}
+ section h2{font-size:clamp(39px,9vw,66px);margin:17px auto}
+ #act{margin-top:22px}
+ .glass{margin:auto}
+ .reading #chapter{padding-top:96px;text-align:left}
+ #steps{bottom:max(1svh,env(safe-area-inset-bottom))}
+}
+@media(max-aspect-ratio:1/1) and (max-height:735px){
+ header{padding-top:12px}
+ #date{top:10.5svh}
+ #aaru{top:16.2%}
+ #front{bottom:2%;gap:1.8svh}
+ #salutation h1{font-size:6.3svh}
+ .launch{gap:0}
+ .cta{min-height:46px;font-size:15px;padding:0 22px}
+ #pin p,section p{font-size:16px;line-height:1.46}
+ #chapter{padding-top:13svh}
+ section h2{font-size:clamp(34px,9vw,46px);margin:12px auto}
+ #act{margin-top:15px}
+ .glass{padding:10px 18px}
+ #auto{margin-top:4px}
+ #keepsakes{top:16%}
+}
+@media(min-aspect-ratio:1001/1000) and (max-height:720px){
+ #front{bottom:6%;gap:18px}
+ #salutation h1{font-size:min(7svh,60px)}
+ .cta{min-height:46px}
+ #guide{min-height:42px}
+ #chapter{padding-block:90px}
+ section h2{font-size:min(5.7vw,9svh);margin:14px 0}
+ #act{margin-top:16px}
+}
+@media(min-aspect-ratio:1001/1000) and (max-width:1050px){
+ :root{--gutter:7vw}
+ #aaru{width:86%;left:7%;height:25vw;bottom:54%}
+ #front{bottom:11%}
+ .launch{gap:18px}
+ #keepsakes{width:43vw}
+}
+body.still #opening{height:auto}
+.still #pin{height:auto;position:relative;overflow:visible}
+.still #front{position:relative;inset:auto;padding:0 0 8svh var(--gutter);height:var(--vh);justify-content:flex-end}
+.still #guide{display:none}
+.still #closeup,.still #keepsakes{position:relative;inset:auto;opacity:1;text-align:center;transform:none;margin:auto;pointer-events:auto}
+.still #closeup{font-size:min(9vw,66px);padding:55px 0 30px}
+.still #keepsakes{height:max(470px,63svh);width:min(90vw,450px);padding-bottom:48px}
+.still #chapter{background:linear-gradient(transparent,#041a27bd 14%)}
+@media(max-aspect-ratio:1/1){.still #front{padding-left:0}}
+@media(max-height:560px){
+ header{padding-top:10px}
+ #date{display:none}
+ #front{gap:10px}
+ #pin p{font-size:15px}
+ #pin #salutation h1{font-size:34px}
+ .still #front{padding-bottom:4svh;min-height:355px}
+ #aaru{height:23%;bottom:56%}
+ #chapter{padding:82px 6vw 72px}
+ #steps{bottom:0}
+ #world.story #shade{background:#011825aa}
+}
+
+header.scrolled{padding-bottom:22px;background:linear-gradient(#031827fa,#031827db 60%,transparent)}
+.still #closeup{line-height:1.1;padding-left:5%;padding-right:5%;text-wrap:balance}
+@media(max-aspect-ratio:1/1){
+ #world #lake{inset:-2% -2% -2%;background-position:86% 46%}
+ #world #typeShade{display:block;background:linear-gradient(transparent 19%,#0a203544 29%,transparent 57%)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#typeShade:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#0319286b 47%,transparent 57%);opacity:var(--contrast,1)}
+@media(max-aspect-ratio:1/1){
+ #typeShade:after{background:linear-gradient(transparent 10%,#03192877 34%,transparent 45%)}
+}
+.note .icon{margin-left:auto;width:18px;color:#8b4935}
+@media(max-width:365px){.note .icon{display:none}}
+@media(min-aspect-ratio:1001/1000) and (max-height:640px){#keepsakes{height:60%;bottom:24%}}
+
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 13 2 8.3A5.3 5.3 0 0 1 12 5.8 5.3 5.3 0 0 1 22 8.3C22 13 14 19 12 21Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+</svg>
+<div id="world" aria-hidden="true">
+ <div id="lake"></div><div id="tint"></div><div id="night"></div>
+ <div id="backlights"></div><div id="typeShade"></div>
+ <svg id="aaru" viewBox="0 0 1012 240" preserveAspectRatio="none" fill="currentColor">
+ <defs><path id="a" fill-rule="evenodd" d="M0 238 87 2H170L257 238H185L171 195H84L70 238ZM101 143H154L128 61Z"/></defs>
+ <use href="#a" transform="scale(.94 1)"/><use href="#a" transform="translate(254 0) scale(.94 1)"/>
+ <path fill-rule="evenodd" d="M509 238V2H638C700 2 730 33 730 82Q730 132 682 151L742 238H663L615 163H579V238ZM579 111H630Q661 111 661 82Q661 54 630 54H579Z"/>
+ <path d="M750 2H821V132Q821 182 880 182Q939 182 939 132V2H1010V137Q1010 240 880 240Q750 240 750 137Z"/>
+ </svg>
+ <div id="people"><img src="us.webp" alt=""></div>
+ <div id="shade"></div><div id="footing"></div>
+ <div id="near"><img src="cosmos.webp" alt=""><img src="cosmos.webp" alt=""><img src="cosmos.webp" alt=""></div>
+ <div id="edges"></div>
+</div>
+<canvas aria-hidden="true"></canvas>
+<header>
+ <button id="brand" aria-label="Shuru se">R<svg class="icon"><use href="#heart"/></svg>A</button>
+ <div id="date">31 December 2026</div>
+ <button id="sound" aria-label="Sound effects" aria-pressed="false" title="Sound"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path id="mute" d="M2 2L22 22" stroke="#ffaf8a" stroke-width="2.5"/></svg></button>
+ <button id="menu" aria-haspopup="dialog"><svg class="icon"><use href="#book"/></svg>Chapters</button>
+</header>
+<main tabindex="-1">
+ <div id="opening">
+  <div id="pin">
+   <div id="front">
+    <div id="salutation">
+     <h1>Dear Aaru,<svg class="scribble" viewBox="0 0 60 60" aria-hidden="true"><path d="M19 54C14 42 -4 19 6 12Q15 5 23 28C34 2 55 -3 54 12Q53 27 16 55Q32 35 49 26"/></svg></h1>
+     <p>2027 se pehle, ek baar phir se<br>humari kahaani jee lein?</p>
+    </div>
+    <div class="launch">
+     <button class="cta" id="begin"><svg class="icon"><use href="#heart"/></svg>Humari kahaani</button>
+     <button id="guide"><svg class="icon" viewBox="0 0 24 30"><rect x="4" y="2" width="16" height="26" rx="8"/><path d="M12 8v5"/></svg><span>Scroll karo</span></button>
+    </div>
+   </div>
+   <div id="closeup">You are my <br>everything.</div>
+   <div id="keepsakes" aria-label="Humari yaadein">
+    <div id="post">
+     <div class="envelope" aria-hidden="true"><div id="flap"></div></div>
+     <button class="note" data-page="1"><span>2024</span><b>Humari shuruaat</b><svg class="icon" aria-hidden="true"><use href="#book"/></svg></button>
+     <button class="note" data-page="2"><span>2026</span><b>Kabhi ladai…</b><svg class="icon" aria-hidden="true"><use href="#book"/></svg></button>
+     <button class="note" data-page="3"><span>2026</span><b>Phir se saath</b><svg class="icon" aria-hidden="true"><use href="#book"/></svg></button>
+     <div class="envelope face" aria-hidden="true"><div></div><i></i><em><svg class="icon"><use href="#heart"/></svg></em></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div id="chapter" tabindex="-1"></div>
+</main>
+<nav id="steps" aria-label="Kahaani"></nav>
+<dialog aria-label="Chapters"></dialog>
+<template id="letter">
+ <article><small>1 January 2027</small><h1>Dear Aaru,</h1><p>Rohan ki jaan, listen, meri baat suno.</p><p>I love you so much, Aaru, mera bachcha, mera kukduidiidd pukdidid, meri dhadkan. You are my everything. Like seriously, 2027 aa chuka hai. Humne dating start ki thi 2024 mein, and now it's 2027. I can't believe it. I can't, seriously.</p><p>Aap kaise reh liye mere saath, I don't know. Maine jitna aapko tang kara, jitna bura bhala bola aapko, but you're still with me. Thank you so much, meri jaan, mera bachcha, for always choosing me, always choosing me, always and always choosing me. I love you so much, Aaru.</p><p>I know 2027 ka first day hai, and you will be with me, and I'm always with you. Dekho hum phir se saath hain jaana, koi alag nahi kar sakta humein. I love you so much.</p><p>Na main kabhi aapko chhodunga, na aap mujhe chhodna jaana, please. Yahan pe kuch hai hi nahi ki kaun pehle chhodega. Please, aisa kuch nahi hai humare beech mein. “Chhodoge toh aap chhodoge”, aisa kuch nahi. It's just ki hum kabhi nahi chhod rahe hain ek dusre ko.</p><p>I love you so much. I love you so much meri jaan, meri dhadkan, mera bachcha. Mujhe nahi pata main kaise apni feelings ko express karun, express karun, but mujhe rona hai. Bahut yaad aayi aapki. Hadd se zyada yaad aa rahi hai jaana. Bahut zyada yaad aa rahi hai.</p><p>I just wish ki bas aap saath raho mere. Please Guruji ko bolna ki hum hamesha saath rahein, hamesha khush rahein. Please. Main aapke bina nahi reh sakta, and it's really true, babu.</p><p>And aap meri baat suno, you are the very, very, very cutest, hottest, sexiest, bold and… aur main kuch bhi… Meri biwi ho aap, girlfriend nahi ho aap. I love you, Aaru. I love you, I love you so much.</p><p>Bas ye 27 aaya, aise hi humne saara, aise hi se zyada pyaar se humne 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 40, 50, 100, 200… aise nikaal dena hai humne.</p><p>Ek janam, do janam, teen janam, chaar janam, paanch janam, saat janam, chhe janam, saat janam… aise nikaal dene. I love you so much.</p><p>I love you, I love you, I love you so much, mera babay mera shona mera bubu mera gugug mera bubuu dudbdudldiud. I love you so much. I love you so much. I love you so much, mere bachcha.</p><p>Mujhe nahi pata kaise bataun, kaise, woh kaise explain karte hain, I don't know. Because jitna aapne mere liye kiya hai na, main agar hisaab bhi lagane baithunga na jaana, kabhi nahi poora ho paayega, kabhi nahi.</p><p>Aapka woh ek aansu, mere pe gussa karne ke baad wala aansu, mujhpe pyaar karne wala aansu, meri fikr karne wala aansu, aur mere dard ko khud ka dard maan ke rone wala aansu… un sab ka hisaab nahi poora kar sakta main, kabhi bhi nahi kar sakta.</p><p>Haan, lekin ek aansu ka hisaab de sakta hoon main. You better know, baby. I love you so much. Thoda sa double meaning tha, but I love you.</p><p>I am missing you so much. I am missing you so much, mere bachcha. Bas aap khush raho, mere raho. Mere raho is very important, sirf mere raho. I swear sirf mere, mere, mere, mere rahoge, aur kisi ke bhi nahi. I love you.</p><p>And baby, listen now. I miss you.</p><p>And Aru, I miss you.</p><button class="cta" data-page="0">Phir se dekhein? <svg class="icon"><use href="#heart"/></svg></button></article>
+ <div id="readingProgress"></div>
+</template>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector), all=selector=>[...document.querySelectorAll(selector)]
+const main=$('main'),dlg=$('dialog'),chapter=$('#chapter'),opening=$('#opening'),world=$('#world'),pin=$('#pin'),cover=$('#aaru'),people=$('#people'),near=$('#near'),lake=$('#lake'),tint=$('#night'),notes=all('.note'),keepsakes=$('#keepsakes'),guide=$('#guide'),salute=$('#salutation'),quote=$('#closeup'),date=$('#date')
+const names=['Dear Aaru','Humari shuruaat','Humara 2026','Mushkil waqt','Midnight','Happy 2027','Aapka letter']
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),portrait=matchMedia('(max-aspect-ratio:1/1)')
+const bound=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)), blend=(a,b,f)=>a+(b-a)*f
+function ease(s,e,p){let q=bound((p-s)/(e-s));return q*q*(3-2*q)}
+const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'
+let page=0,aud,on=false,timer,holdFrame,frame,hand=0,slide=0,still=false,mobile=false,screenHeight,screenWidth,baseY,cutHeight,travel,limit,lastChoice=-1,fx=0,fy=0,px=0,py=0
+history.scrollRestoration='manual'
+function chime(freq=620){if(!on)return;let o=aud.createOscillator(),g=aud.createGain(),t=aud.currentTime;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.065,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(g).connect(aud.destination);o.start();o.stop(t+1.25)}
+$('#sound').onclick=()=>{aud??=new AudioContext();aud.resume();on=!on;$('#mute').style.display=on?'none':'';$('#sound').setAttribute('aria-pressed',on);chime()}
+$('#menu').onclick=()=>dlg.showModal()
+dlg.addEventListener('click',event=>{if(event.target===dlg||event.target.closest('#exit'))dlg.close()})
+$('#brand').onclick=()=>go(0)
+$('#begin').onclick=()=>go(1)
+guide.onclick=()=>{
+ let progress=scrollY/travel
+ if(progress>.72)return go(1);
+ window.scrollTo({top:travel*(progress<.32?.39:.74),behavior:still?'instant':'smooth'})
+}
+for(let list of [$('#steps'),dlg]){
+ list.innerHTML=names.map((v,i)=>'<button aria-label="'+v+'" data-page="'+i+'">'+(list===dlg?v:'<i></i>')+'</button>').join('')
+}
+dlg.innerHTML+='<button id="exit">Close</button>'
+document.addEventListener('click',e=>{
+ let choice=e.target.closest('button[data-page]')
+ if(choice)go(+choice.dataset.page)
+ else if(page===5&&!e.target.closest('button,dialog')&&!dlg.open){burst(e.clientX/innerWidth,e.clientY/innerHeight,true);chime(480+Math.random()*260)}
+})
+function mark(n){
+ if(n===lastChoice)return
+ lastChoice=n
+ all('#steps button,dialog button[data-page]').forEach(el=>{
+  let active=+el.dataset.page===n;el.classList.toggle('active',active)
+  if(active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')
+ })
+ $('#steps').hidden=n===0||n===6
+}
+function measure(){
+ mobile=portrait.matches
+ still=reduced.matches||innerHeight<565||innerWidth<325
+ document.body.classList.toggle('still',still)
+ screenWidth=document.documentElement.clientWidth
+ screenHeight=pin.offsetHeight||innerHeight
+ if(still)screenHeight=$('#front').offsetHeight||innerHeight
+ travel=Math.max(1,opening.offsetHeight-screenHeight)
+ limit=chapter.offsetTop
+ cover.style.transform="none";baseY=cover.getBoundingClientRect().top+cover.clientHeight*.86
+ cutHeight=Math.min(screenHeight*(mobile?.278:.478),screenWidth*(mobile?.63:.331))
+ if(!mobile&&screenWidth/screenHeight>2.3)cutHeight=screenHeight*.49
+ if(!mobile&&screenWidth<1051)cutHeight=Math.min(screenHeight*.48,screenWidth*.395)
+ if(page===1)window.scrollTo(0,limit)
+ paint()
+}
+function show(el,yes){if(el.inert===yes)el.inert=!yes}
+function paint(){
+ frame=0
+ let y=Math.max(0,scrollY),p=page<=1?bound(y/travel):1
+ const w=screenWidth,h=screenHeight
+ let leave=still?y:Math.max(0,y-travel)
+ let enter=bound(1-(limit-y)/h)
+ let story=page>1?1:ease(.38,.89,enter)
+ let departed=page>1?1:ease(0,.45,leave/h)
+ let arriving=page>1?1:ease(.68,.96,enter)
+ let oldScene=1-departed
+ $('header').classList.toggle('scrolled',page!==6&&page<=1&&leave>h*.23&&enter<.94)
+ if(page<2){
+  $('#front').style.opacity=still?1:1-ease(.43,.78,leave/h)
+  if(!still)chapter.style.opacity=ease(.04,.44,enter)
+  else chapter.style.opacity=1
+ }else chapter.style.opacity=1
+ if(page<2){
+  page=y>=limit-h*.3?1:0
+  mark(page);show(chapter,y>limit-h*.78);show($('#front'),y<limit-h*.18)
+ }
+ world.classList.toggle('story',story>.65)
+ if(page===6){$('#readingProgress').style.transform='scaleX('+bound(y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'}
+ let zoom=still?0:ease(0,.405,p)*(1-ease(.435,.61,p))
+ let stack=still?0:ease(.46,.58,p)*(1-ease(.91,.949,p))
+ let home=still?1:1-ease(.035,.215,p)+ease(.95,.999,p)
+ let quoteIn=still?1:ease(.21,.37,p)*(1-ease(.425,.523,p))
+ let a=oldScene
+ let back=still?1:1+.105*zoom-.013*stack+.037*story
+ const offset=still?0:a
+ let lift=mobile&&!still?(1-story)*h*.239:0
+ lake.style.transform='translate3d('+px*3*offset+'px,'+(py*2*offset-lift)+'px,0) scale('+back+')'
+ lake.style.maskImage=mobile&&!still&&story<1?'linear-gradient(to bottom,#000 73%,transparent 97%)':''
+
+ cover.style.opacity=home*a
+ $('#typeShade').style.setProperty('--contrast',home*a)
+ cover.style.transform='translateY('+(-zoom*13)+'%) translateY('+(-Math.min(h,leave))+'px)'
+ date.style.opacity=a
+ date.hidden=story>.95
+ salute.style.opacity=home
+ salute.style.transform='translateY('+(1-home)*10+'px)'
+ quote.style.opacity=quoteIn
+ if(!still)quote.style.transform='translateY('+(1-quoteIn)*19+'px)'
+ near.style.opacity=home*a
+ near.style.transform='translate3d('+px*26*offset+'px,'+py*14*offset+'px,0) scale('+(1+zoom*.72+stack*.1)+')'
+ people.style.opacity=(mobile?1-ease(.07,.66,stack):1)*Math.min(1,oldScene+arriving)
+ $('#footing').style.opacity=mobile?(1-story)*(1-zoom):0
+ let storySize=Math.min(h*(mobile?.345:.459),w*(mobile?.71:.36))
+ let targetY=mobile?h*.955-storySize:h*.921-storySize
+ let height=blend(cutHeight,Math.min(w*(mobile?.917:.438),h*(mobile?.397:.72)),zoom)
+ let top=blend(baseY,mobile?h*.607-height:h*.957-height,zoom)
+ if(mobile){top=blend(top,h*.54,stack);height*=1-.36*stack}
+ height=blend(height,storySize*(page===1?1+.04*slide:1),story)
+ top=blend(top-Math.min(h,leave),targetY-(page===1?.04*slide*storySize:0),story)
+ let mid=mobile?w*.5:w*(.731+zoom*.006)
+ let scale=height/389
+ people.style.transform='translate3d('+(mid-530*scale+px*8*offset)+'px,'+(top-16*scale+py*4*offset)+'px,0) scale('+scale+')'
+ let darkness=page===2?(hand?.04:.55):page===3?.86*(1-hand):page===4?.5+slide*.4:page===5?.7:page===6?.74:story*.23
+ if(stack&&mobile)darkness+=stack*.65
+ tint.style.opacity=darkness
+ if(still&&page<2){
+   let k=departed
+   cover.style.opacity=1-k
+   date.style.opacity=1-k
+   tint.style.opacity=k*.74*(1-story)+story*.25
+   near.style.opacity=1-k
+ }
+ keepsakes.style.opacity=still?1:stack
+ $('#flap').style.transform='rotateX('+(-178*(1-stack)*(still?0:1))+'deg)'
+ notes.forEach((el,i)=>{
+  const up=still?1:ease(.537+.051*i,.648+.051*i,p)*(1-ease(.763+.043*(2-i),.836+.043*(2-i),p))
+  el.style.transform='translateY('+(-1*(4.46-i*1.21)*100*up)+'%) scale('+( .59+.41*up)+')'
+  el.style.opacity=bound((up-.07)/.37)
+  show(el,up>.9)
+  el.style.pointerEvents=up>.9?'auto':'none'
+ })
+ if(!still){
+  let prompt=p>.705?'Aage chalo':p>.305?'Yaadein kholo':'Scroll karo'
+  if(guide.lastElementChild.textContent!==prompt)guide.lastElementChild.textContent=prompt
+ }
+ if(Math.abs(px-fx)>.002||Math.abs(py-fy)>.002){px+=(fx-px)*.12;py+=(fy-py)*.12;requestPaint()}
+}
+function requestPaint(){if(!frame)frame=requestAnimationFrame(paint)}
+addEventListener('scroll',requestPaint,{passive:true})
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still&&page===0){fx=e.clientX/innerWidth-.5;fy=e.clientY/innerHeight-.5;requestPaint()}},{passive:true})
+addEventListener('resize',()=>{if(screenWidth!==document.documentElement.clientWidth||!mobile||Math.abs(innerHeight-screenHeight)>150)measure()})
+reduced.addEventListener('change',measure)
+function scene(label,title,message,controls){
+ chapter.innerHTML='<section><small>'+label+'</small><h2>'+title+'</h2><p>'+message+'</p><div id="act">'+controls+'</div></section>'
+}
+const next=(label,n)=>'<button class="cta" data-page="'+n+'">'+label+'</button>'
+const slider=(label,max)=>'<div class="glass">'+(max===100?'<div id="pair" aria-hidden="true"><span>R</span>'+icon('heart')+'<span>A</span></div>':'')+'<label><span class="track">'+icon('heart')+'<input min="0" max="'+max+'" type="range" value="0" aria-label="'+label+'"></span>'+label+'</label></div>'
+function connectSlider(){
+ const range=$('.track input')
+ range.oninput=()=>{
+  slide=range.value/range.max
+  $('.glass').style.setProperty('--val',slide)
+  $('.glass').style.setProperty('--progress',slide*100+'%')
+  if(+range.max===100)$('#pair').style.width=100-100*slide+'%'
+  else $('#clock').textContent=slide===1?'12:00:00 AM':'11:59:'+(50+Number(range.value))+' PM'
+  requestPaint()
+ }
+ range.onchange=()=>{
+  if(slide<.995)return
+  if(+range.max===100){
+   const rect=range.getBoundingClientRect()
+   burst((rect.x+rect.width/2)/innerWidth,rect.y/innerHeight,true);chime()
+   $('#act').innerHTML=next('2026 mein chalo',2)
+   $('#act button').focus({preventScroll:true})
+  }else go(5)
+ }
+}
+function go(n){
+ if(timer)clearInterval(timer)
+ cancelAnimationFrame(holdFrame)
+ hand=slide=0
+ onSceneChange()
+ dlg.close()
+ page=n
+ opening.hidden=n>1
+ mark(n)
+ document.body.classList.toggle('reading',n===6)
+ document.body.classList.toggle('dark',n===3||n===4)
+ if(n<=1){
+  scene('2024','Humari shuruaat','Yaad hai, Aaru? 2024 mein humne dating start ki thi. Aur ab dekho…',slider('Dono ko paas laao',100));connectSlider()
+ }else if(n===2){
+  scene('2026','Kabhi ladai…','Kitni baar aapko tang kara maine. Kitna bura bhala bhi bola. Aur phir bhi, har baar…','<button id="love" class="cta">Dil pe tap karo '+icon('heart')+'</button>')
+  $('#love').onclick=e=>{
+   let box=e.currentTarget.getBoundingClientRect()
+   burst((box.x+box.width/2)/innerWidth,(box.y+box.height/2)/innerHeight,true);chime()
+   scene('2026','…aur itna pyaar.','Aapne mujhe chuna. Har baar, jaana. Aap gussa bhi hue, aur meri fikr bhi aapko hi thi.',next('Phir kya hua?',3))
+   hand=1;requestPaint()
+   chapter.focus({preventScroll:true})
+  }
+ }else if(n===3){
+  scene('2026','Jab gharwalon ne<br>pakad liya…','Uske baad kitna kuch hua na, jaana? Bahut yaad aayi aapki. Hadd se zyada.','<button id="hold" class="cta hold">Mera haath thaamo '+icon('heart')+'</button><span class="hint">Hold karo ya ek baar tap karo</span>')
+  const hold=$('#hold')
+  let started=0
+  const warm=()=>{
+   if(started)return
+   started=performance.now()
+   document.body.classList.remove('dark')
+   function light(t){
+    hand=bound((t-started)/1250)
+    hold.style.setProperty('--held',hand)
+    requestPaint()
+    if(hand<1)holdFrame=requestAnimationFrame(light)
+    else{
+     burst(mobile?.5:.717,mobile?.62:.48,true);chime()
+     scene('2026','Dekho, phir se saath hain.','Jo bhi hua, mujhe khushi hai ki aaj bhi hum saath hain. Aap aur main.',next('2027 mein chalein?',4))
+     chapter.focus({preventScroll:true})
+    }
+   }
+   if(reduced.matches)light(started+1500)
+   else holdFrame=requestAnimationFrame(light)
+  }
+  hold.onclick=warm
+  hold.onpointerdown=e=>{if(e.button===0&&!reduced.matches)warm()}
+ }else if(n===4){
+  scene('31 December 2026','<span id="clock">11:59:50 PM</span>','Bas kuch seconds aur, meri jaan.',slider('Midnight tak slide karo',10)+'<button id="auto">Countdown chalao</button>')
+  connectSlider()
+  $('#auto').onclick=()=>{
+   const range=$('.track input')
+   $('#auto').hidden=true
+   range.disabled=true
+   let start=performance.now()-1000*Number(range.value)
+   timer=setInterval(()=>{
+    let seconds=Math.min(10,Math.floor((performance.now()-start)/1000))
+    if(seconds<=+range.value)return
+    range.value=seconds;range.oninput();chime(440);range.onchange()
+   },100)
+  }
+ }else if(n===5){
+  scene('1 January 2027','Happy 2027,<br>meri biwi!','Thank you for being there with me always.',next(icon('mail')+'Letter kholo',6)+(reduced.matches?'':'<span class="hint">Fireworks ke liye sky pe tap karo</span>'))
+  burst(.72,.28,true)
+  let k=0
+  timer=setInterval(()=>{burst(.13+Math.random()*.74,.09+Math.random()*.37,k%3===2);if(++k>=6)clearInterval(timer)},590)
+ }else{
+  chapter.innerHTML=$('#letter').innerHTML
+ }
+ show(chapter,n!==0)
+ measure()
+ window.scrollTo({top:n===1?limit:0,behavior:'instant'})
+ paint()
+ ;(n===0?main:chapter).focus({preventScroll:true})
+ if(n)chime(520+n*38)
+}
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),rand=Math.random
+let sparks=[],raf=0
+function onSceneChange(){
+ cancelAnimationFrame(raf);raf=0;sparks=[]
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+}
+function burst(x,y,heart=false){
+ if(reduced.matches)return
+ const w=innerWidth,h=innerHeight,r=Math.min(w*.255,h*.18,170)
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const t=performance.now()
+ for(let i=0;i<100;i++){
+  const a=i/100*2*Math.PI,radius=r*(.28+.72*rand()),u=heart?r*Math.sin(a)**3:radius*Math.cos(a),v=heart?-r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16:radius*Math.sin(a)
+  sparks.push({x:x*w,y:y*h,u,v,t,c:['#ffb685','#fff0cc','#ff9a82'][i%3],size:1+1.4*rand()})
+ }
+ if(sparks.length>600)sparks.splice(0,sparks.length-600)
+ if(!raf)raf=requestAnimationFrame(draw)
+}
+function draw(t){
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ sparks=sparks.filter(({x,y,u,v,t:start,c,size})=>{
+  let f=bound((t-start)/1600),k=1-(1-f)**4
+  if(f===1)return false
+  ctx.fillStyle=c;ctx.globalAlpha=(1-f)**.62
+  ctx.beginPath();ctx.arc(x+u*k,y+v*k+52*f*f,size,0,Math.PI*2);ctx.fill()
+  return true
+ })
+ raf=sparks.length?requestAnimationFrame(draw):0
+}
+go(0)
+
+</script>
+</body></html>
